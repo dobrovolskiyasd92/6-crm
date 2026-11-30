@@ -11,7 +11,7 @@ TODAY = date.today()
 
 
 class Order(TypedDict):
-    id: UUID
+    id: str
     title: str
     amount: float
     email: str
@@ -23,7 +23,7 @@ class Order(TypedDict):
 
 
 def make_order(
-        id_: UUID,
+        id_: str,
         title: str,
         amount: float,
         email: str,

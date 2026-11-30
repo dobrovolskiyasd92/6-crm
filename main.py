@@ -1,5 +1,9 @@
+from shlex import split
 from cmds.help import help_command
+from cmds.list import list_command
 from cmds.add import add_order
+from cmds.edit import edit_command
+from cmds.remove import remove_command
 
 
 def main():
@@ -8,20 +12,20 @@ def main():
     while True:
         try:
             raw_string = input("> ").strip()
-            parts = raw_string.split()
+            parts = split(raw_string)
             cmd, args = parts[0], parts[1:]
 
             match cmd:
                 case "help":
                     help_command()
                 case "list":
-                    print(orders)
+                    list_command(orders)
                 case "add":
                     add_order(orders, args)
                 case "remove":
-                    pass
+                    remove_command(orders, args)
                 case "edit":
-                    pass
+                    edit_command(orders, args)
                 case "tag":
                     pass
                 case 'status':
