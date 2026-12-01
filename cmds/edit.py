@@ -18,6 +18,8 @@ def edit_command(orders: list[Order], args: list):
                 order["title"] = raw["title"]
             if raw.get("amount"):
                 order["amount"] = raw["amount"]
+            if raw.get("email"):
+                order["email"] = raw["email"]
             if raw.get("status"):
                 order["status"] = raw["status"]
             if raw.get("tags"):

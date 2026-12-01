@@ -4,10 +4,14 @@ from cmds.list import list_command
 from cmds.add import add_order
 from cmds.edit import edit_command
 from cmds.remove import remove_command
+from utils.storage import load, save
 
+PATH = 'orders.json'
 
 def main():
-    orders = []
+    orders = load(PATH)
+    # orders = []
+
     print("Orders manager. Input 'help' for help")
     while True:
         try:
@@ -19,7 +23,7 @@ def main():
                 case "help":
                     help_command()
                 case "list":
-                    list_command(orders)
+                    print(list_command(orders))
                 case "add":
                     add_order(orders, args)
                 case "remove":
@@ -32,6 +36,7 @@ def main():
                     pass
                 case 'exit':
                     print("Goodbye!")
+                    save(PATH, orders)
                     break
                 case _:
                     print("Invalid command")
@@ -39,6 +44,7 @@ def main():
 
 
         except KeyboardInterrupt:
+            save(PATH, orders)
             print("Exiting...")
             break
         except Exception as e:
