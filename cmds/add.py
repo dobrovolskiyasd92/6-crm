@@ -17,7 +17,7 @@ def add_order(orders: list[Order], args: list):
     amount = raw.get('amount')
     email = raw.get('email')
 
-    status, tags, created_at, due, closed_at = 'new', None, None, None, None
+    status, tags, created_at, due, closed_at = 'new', None, None, datetime.date.today(), None
 
     if raw.get('status'):
         status = raw.get('status')

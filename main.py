@@ -1,3 +1,4 @@
+import os
 from shlex import split
 from cmds.help import help_command
 from cmds.list import list_command
@@ -8,9 +9,14 @@ from utils.storage import load, save
 
 PATH = 'orders.json'
 
+
 def main():
+    if not os.path.exists(PATH):
+        print("Create Orders...")
+        with open(PATH, 'w') as f:
+            f.write('{"orders":[]}')
+
     orders = load(PATH)
-    # orders = []
 
     print("Orders manager. Input 'help' for help")
     while True:
@@ -23,7 +29,7 @@ def main():
                 case "help":
                     help_command()
                 case "list":
-                    print(list_command(orders))
+                    print(list_command(orders, args))
                 case "add":
                     add_order(orders, args)
                 case "remove":

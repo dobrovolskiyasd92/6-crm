@@ -1,6 +1,6 @@
 import json
 
-from cmds.list import format_date
+from utils.table import format_date
 from utils.args import parse_date
 
 

@@ -1,41 +1,36 @@
 """Модуль для просмотра списка заказов"""
-from datetime import date
-
+import datetime
 from orders import Order
+from utils.args import parse_args
+from utils.table import stringify_table
+from utils.validators import validate_list_keys
 
-def format_date(d: date):
-    return d.strftime("%Y-%m-%d")
 
-def list_command(orders: list[Order]):
-    headers = ["ID", "Title", "Amount", "Email", "Status", "Tags", "Created At", "Due At", "Closed At"]
-    rows = []
+def list_command(orders: list[Order], args: list[str]):
+    raw = parse_args(args)
+    validate_list_keys(raw)
+    listed_orders = []
+    if not args:
+        listed_orders = orders
+
     for order in orders:
-        tags = ",".join(sorted(order["tags"])) if order["tags"] else "--"
-        rows.append([
-            order["id"],
-            order["title"],
-            order["amount"],
-            order["email"],
-            order["status"],
-            tags,
-            format_date(order["created_at"]) if order["created_at"] else "--",
-            format_date(order["due"]) if order["due"] else "--",
-            format_date(order["closed_at"]) if order["closed_at"] else "--"
-        ])
+        if raw.get("overdue"):
+            if order["due"] and datetime.date.today() > order['due'] and not order['closed_at']:
+                listed_orders.append(order)
 
-    column_width =[len(header) for header in headers]
-    for row in rows:
-        for index, column in enumerate(row):
-            column_width[index] = max(column_width[index], len(str(column)))
+        if raw.get("tag"):
+            if raw["tag"] in order['tags']:
+                listed_orders.append(order)
 
-    def fmt_row(row):
-        return " | ".join(f"{column:<{column_width[index]}}" for index, column in enumerate(row))
+    if raw.get("limit"):
+        try:
+            limit = int(raw["limit"])
+        except ValueError:
+            raise ValueError("Limit must be an integer")
 
-    output = []
-    output.append(fmt_row(headers))
-    output.append("-+-".join("-" * w for w in column_width))
-    for row in rows:
-        output.append(fmt_row(row))
+        if limit > len(listed_orders):
+            raise ValueError("Limit must be less than the number of listed orders")
+        listed_orders = listed_orders[:limit]
 
-    return "\n".join(output)
 
+    return stringify_table(listed_orders)

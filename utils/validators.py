@@ -61,3 +61,18 @@ def validate_remove_keys(remove_keys: dict):
         if key != "id":
             raise ValueError("Invalid command. Use ...")
 
+
+################################ Валидация ключей LIST ################################
+
+VALID_LIST_KEYS = {"overdue", "tag","limit"}
+
+def validate_list_keys(list_keys: dict):
+
+    check_keys_set = set()
+    for key in list_keys:
+        check_keys_set.add(key)
+    if not check_keys_set.issubset(VALID_LIST_KEYS):
+        raise Exception("Invalid command. Use ...")
+
+
+# ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++#

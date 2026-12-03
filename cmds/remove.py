@@ -16,3 +16,5 @@ def remove_command(orders: list[Order], args: list):
     for order in orders:
         if order["id"] == id_:
             orders.remove(order)
+        else:
+            raise ValueError('Not valid id')

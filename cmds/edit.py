@@ -1,6 +1,6 @@
 """Модуль для редактирования заказа"""
 from orders import Order
-from utils.args import parse_args
+from utils.args import parse_args, parse_date
 from utils.validators import validate_edit_keys
 
 
@@ -17,7 +17,7 @@ def edit_command(orders: list[Order], args: list):
             if raw.get("title"):
                 order["title"] = raw["title"]
             if raw.get("amount"):
-                order["amount"] = raw["amount"]
+                order["amount"] = float(raw["amount"])
             if raw.get("email"):
                 order["email"] = raw["email"]
             if raw.get("status"):
@@ -25,8 +25,8 @@ def edit_command(orders: list[Order], args: list):
             if raw.get("tags"):
                 order["tags"] = raw["tags"]
             if raw.get("created_at"):
-                order["created_at"] = raw["created_at"]
+                order["created_at"] = parse_date(raw["created_at"])
             if raw.get("due"):
-                order["due"] = raw["due"]
+                order["due"] = parse_date(raw["due"])
             if raw.get("closed_at"):
-                order["closed_at"] = raw["closed_at"]
+                order["closed_at"] = parse_date(raw["closed_at"])
