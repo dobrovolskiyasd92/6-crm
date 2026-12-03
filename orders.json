@@ -1,0 +1,77 @@
+{
+  "orders": [
+    {
+      "id": "d3afd212-deb8-4c1a-b67a-6054fe3e2a5c",
+      "title": "Iphone 12 Mini",
+      "amount": 54999.49,
+      "email": "dobrovolskiyas@mail.ru",
+      "status": "new",
+      "tags": [],
+      "created_at": null,
+      "due": null,
+      "closed_at": null
+    },
+    {
+      "id": "20fd4425-210c-4bea-a90e-7de370bd575a",
+      "title": "Iphone 12 Mini",
+      "amount": 54999.49,
+      "email": "dobrovolskiyas@mail.ru",
+      "status": "new",
+      "tags": [
+        "apple",
+        "phone",
+        "tag3"
+      ],
+      "created_at": "2026-11-25",
+      "due": "2026-12-01",
+      "closed_at": "2026-11-30"
+    },
+    {
+      "id": "7f7fa567-f36d-41b1-af09-ce6a84f5ca30",
+      "title": "MacBook Air",
+      "amount": 86459.0,
+      "email": "dobrovolskiyas@mail.ru",
+      "status": "done",
+      "tags": [
+        "notebook",
+        "apple"
+      ],
+      "created_at": null,
+      "due": null,
+      "closed_at": null
+    },
+    {
+      "id": "35690902-f805-4ea8-92ff-6c4c6fafa9d8",
+      "title": "Samsung Galaxy S99",
+      "amount": 99699.63,
+      "email": "xardasnec@mail.ru",
+      "status": "new",
+      "tags": [],
+      "created_at": "2026-11-10",
+      "due": "2026-11-25",
+      "closed_at": null
+    },
+    {
+      "id": "e0b9ab2e-ebba-48a6-8e47-7dd4be5baec7",
+      "title": "X",
+      "amount": 10.0,
+      "email": "a@b.ru",
+      "status": "new",
+      "tags": [],
+      "created_at": null,
+      "due": null,
+      "closed_at": null
+    },
+    {
+      "id": "8adb6959-e88b-45a1-b6d5-5a3dcc7ff3e8",
+      "title": "X",
+      "amount": 10.0,
+      "email": "a@b.ru",
+      "status": "new",
+      "tags": [],
+      "created_at": "2026-12-03",
+      "due": null,
+      "closed_at": null
+    }
+  ]
+}
