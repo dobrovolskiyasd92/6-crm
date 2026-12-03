@@ -11,6 +11,20 @@ def is_valid_email(email: str) -> bool:
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++#
 
+################################ Валидация статуса ################################
+
+STATUSES = ('new', 'in_progress', 'done', 'canceled')
+
+
+def validate_status(status):
+    if status in STATUSES:
+        return True
+    else:
+        return False
+
+
+# ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++#
+
 ################################ Валидация ключей ADD ################################
 
 VALID_ADD_KEYS = {'id', 'title', 'amount', 'email', 'status', 'tags', 'created_at', 'due', 'closed_at'}
@@ -52,6 +66,7 @@ def validate_edit_keys(edit_keys: dict):
         "closed_at")):
         raise ValueError('Nothing to edit')
 
+
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++#
 
 def validate_remove_keys(remove_keys: dict):
@@ -64,15 +79,30 @@ def validate_remove_keys(remove_keys: dict):
 
 ################################ Валидация ключей LIST ################################
 
-VALID_LIST_KEYS = {"overdue", "tag","limit"}
+VALID_LIST_KEYS = {"overdue", "tag", "limit"}
+
 
 def validate_list_keys(list_keys: dict):
-
     check_keys_set = set()
     for key in list_keys:
         check_keys_set.add(key)
     if not check_keys_set.issubset(VALID_LIST_KEYS):
         raise Exception("Invalid command. Use ...")
 
+
+# ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++#
+
+################################ Валидация ключей STATUS ################################
+
+VALID_STATUS_KEYS = {"id", "status"}
+
+
+def validate_status_keys(list_keys: dict):
+    print(list_keys)
+    check_keys_set = set()
+    for key in list_keys:
+        check_keys_set.add(key)
+    if not check_keys_set.issubset(VALID_STATUS_KEYS) or len(list_keys) != 2:
+        raise Exception("Invalid command. Use ...")
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++#

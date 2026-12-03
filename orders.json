@@ -31,7 +31,7 @@
       "title": "MacBook Air",
       "amount": 86459.0,
       "email": "dobrovolskiyas@mail.ru",
-      "status": "new",
+      "status": "done",
       "tags": [
         "notebook",
         "apple"
@@ -49,6 +49,28 @@
       "tags": [],
       "created_at": "2026-11-10",
       "due": "2026-11-25",
+      "closed_at": null
+    },
+    {
+      "id": "e0b9ab2e-ebba-48a6-8e47-7dd4be5baec7",
+      "title": "X",
+      "amount": 10.0,
+      "email": "a@b.ru",
+      "status": "new",
+      "tags": [],
+      "created_at": null,
+      "due": null,
+      "closed_at": null
+    },
+    {
+      "id": "8adb6959-e88b-45a1-b6d5-5a3dcc7ff3e8",
+      "title": "X",
+      "amount": 10.0,
+      "email": "a@b.ru",
+      "status": "new",
+      "tags": [],
+      "created_at": "2026-12-03",
+      "due": null,
       "closed_at": null
     }
   ]

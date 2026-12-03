@@ -5,6 +5,7 @@ from cmds.list import list_command
 from cmds.add import add_order
 from cmds.edit import edit_command
 from cmds.remove import remove_command
+from cmds.status import change_status_command
 from utils.storage import load, save
 
 PATH = 'orders.json'
@@ -39,7 +40,7 @@ def main():
                 case "tag":
                     pass
                 case 'status':
-                    pass
+                    change_status_command(orders, args)
                 case 'exit':
                     print("Goodbye!")
                     save(PATH, orders)

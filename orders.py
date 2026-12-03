@@ -2,11 +2,11 @@ from datetime import date
 from typing import TypedDict, Optional
 from uuid import UUID
 
-from utils.validators import is_valid_email
+from utils.validators import is_valid_email, validate_status
 
 from utils.args import parse_date
 
-STATUSES = ('new', 'in_progress', 'done', 'canceled')
+# STATUSES = ('new', 'in_progress', 'done', 'canceled')
 TODAY = date.today()
 
 
@@ -33,8 +33,8 @@ def make_order(
         due: Optional[date] = None,
         closed_at: Optional[date] = None,
                                             ) -> Order:
-    if status not in STATUSES:
-        raise ValueError(f'Invalid status {status}')
+    if not validate_status(status):
+        raise ValueError(f'Invalid status "{status}"')
     if not is_valid_email(email):
         raise ValueError(f'Invalid email {email}')
 

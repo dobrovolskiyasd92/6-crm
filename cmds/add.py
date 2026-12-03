@@ -4,6 +4,7 @@ from uuid import uuid4
 
 from orders import Order, make_order
 from utils.args import parse_args
+from utils.table import format_date
 from utils.validators import validate_add_keys
 
 def add_order(orders: list[Order], args: list):
@@ -17,7 +18,7 @@ def add_order(orders: list[Order], args: list):
     amount = raw.get('amount')
     email = raw.get('email')
 
-    status, tags, created_at, due, closed_at = 'new', None, None, datetime.date.today(), None
+    status, tags, created_at, due, closed_at = 'new', None, format_date(datetime.date.today()), None, None
 
     if raw.get('status'):
         status = raw.get('status')
