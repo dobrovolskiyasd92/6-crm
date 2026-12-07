@@ -58,6 +58,7 @@ def main():
         except EOFError:
             save(PATH, orders)
             print("Exiting...")
+            break
         except Exception as e:
             print(f"[ERROR]: {e}")
 

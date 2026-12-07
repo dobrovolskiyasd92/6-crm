@@ -118,7 +118,7 @@ def validate_tags_keys(tags_keys: dict):
         check_keys_set.add(key)
     if not check_keys_set.issubset(VALID_TAGS_KEYS):
         raise Exception("Invalid command. Use 'id', 'add', 'remove'")
-    if len(tags_keys) > 2:
+    if len(tags_keys) > 3:
         raise Exception("Too many keys")
     if not 'id' in check_keys_set:
         raise Exception("Invalid command. Use id")

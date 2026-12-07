@@ -6,10 +6,10 @@ from utils.validators import validate_status_keys, validate_status
 
 
 def change_status_command(orders: list[Order], args: list):
-    status = args[0]
+    status = args[-1]
     if not validate_status(status):
         raise Exception("Invalid status")
-    raw = parse_args(args[1:])
+    raw = parse_args(args[0:-1])
     validate_status_keys(raw)
     id_ = raw.get("id")
 
@@ -19,3 +19,5 @@ def change_status_command(orders: list[Order], args: list):
             print(f'Status changed to {order["status"]}')
             print(stringify_table([order]))
             return
+
+    raise Exception("Nothing to change")
