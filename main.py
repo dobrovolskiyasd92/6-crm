@@ -37,7 +37,7 @@ def main():
                     remove_command(orders, args)
                 case "edit":
                     edit_command(orders, args)
-                case "tag":
+                case "tags":
                     pass
                 case 'status':
                     change_status_command(orders, args)

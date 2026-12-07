@@ -9,28 +9,15 @@ from utils.validators import validate_list_keys
 def list_command(orders: list[Order], args: list[str]):
     raw = parse_args(args)
     validate_list_keys(raw)
-    listed_orders = []
-    if not args:
-        listed_orders = orders
-
-    for order in orders:
-        if raw.get("overdue"):
-            if order["due"] and datetime.date.today() > order['due'] and not order['closed_at']:
-                listed_orders.append(order)
-
-        if raw.get("tag"):
-            if raw["tag"] in order['tags']:
-                listed_orders.append(order)
-
-    if raw.get("limit"):
-        try:
-            limit = int(raw["limit"])
-        except ValueError:
-            raise ValueError("Limit must be an integer")
-
-        if limit > len(listed_orders):
-            raise ValueError("Limit must be less than the number of listed orders")
-        listed_orders = listed_orders[:limit]
-
-
-    return stringify_table(listed_orders)
+    result = list(orders)
+    if raw.get('overdue'):
+        today = datetime.date.today()
+        result = [o for o in result if o['due'] and o['due'] < today and o['status'] not in ('done', 'canceled')]
+    if raw.get('tag'):
+        result = [o for o in result if raw['tag'] in (o['tags'] or [])]
+    if raw.get('limit'):
+        limit = int(raw['limit'])
+        if limit <= 0:
+            raise ValueError('Invalid limit')
+        result = result[:limit]
+    return stringify_table(result)

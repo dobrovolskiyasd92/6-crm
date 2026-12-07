@@ -12,6 +12,7 @@ def edit_command(orders: list[Order], args: list):
 
     id_ = raw.get('id')
 
+
     for order in orders:
         if order.get('id') == id_:
             if raw.get("title"):
@@ -30,3 +31,6 @@ def edit_command(orders: list[Order], args: list):
                 order["due"] = parse_date(raw["due"])
             if raw.get("closed_at"):
                 order["closed_at"] = parse_date(raw["closed_at"])
+            return
+
+    raise Exception("No such order")
