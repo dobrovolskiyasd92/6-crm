@@ -49,7 +49,7 @@ def validate_add_keys(add_keys: dict):
 
 ################################ Валидация ключей EDIT ################################
 
-VALID_EDIT_KEYS = {'id', 'title', 'amount', 'email', 'status', 'tags', 'created_at', 'due', 'closed_at'}
+VALID_EDIT_KEYS = {'id', 'title', 'amount', 'email', 'created_at', 'due', 'closed_at'}
 
 
 def validate_edit_keys(edit_keys: dict):
@@ -58,6 +58,8 @@ def validate_edit_keys(edit_keys: dict):
         check_keys_set.add(key)
     if not check_keys_set.issubset(VALID_EDIT_KEYS):
         raise Exception("Invalid command. Use ...")
+    if len(edit_keys) > 7:
+        raise Exception("Too many keys")
 
     if not edit_keys.get("id"):
         raise Exception("No id")
