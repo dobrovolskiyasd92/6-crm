@@ -6,6 +6,7 @@ from cmds.add import add_order
 from cmds.edit import edit_command
 from cmds.remove import remove_command
 from cmds.status import change_status_command
+from cmds.tags import tags_command
 from utils.storage import load, save
 
 PATH = 'orders.json'
@@ -38,7 +39,7 @@ def main():
                 case "edit":
                     edit_command(orders, args)
                 case "tags":
-                    pass
+                    tags_command(orders, args)
                 case 'status':
                     change_status_command(orders, args)
                 case 'exit':
@@ -54,6 +55,9 @@ def main():
             save(PATH, orders)
             print("Exiting...")
             break
+        except EOFError:
+            save(PATH, orders)
+            print("Exiting...")
         except Exception as e:
             print(f"[ERROR]: {e}")
 

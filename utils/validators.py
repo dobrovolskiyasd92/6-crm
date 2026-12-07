@@ -94,15 +94,33 @@ def validate_list_keys(list_keys: dict):
 
 ################################ Валидация ключей STATUS ################################
 
-VALID_STATUS_KEYS = {"id", "status"}
+VALID_STATUS_KEYS = {"id"}
 
 
-def validate_status_keys(list_keys: dict):
-    print(list_keys)
+def validate_status_keys(status_keys: dict):
     check_keys_set = set()
-    for key in list_keys:
+    for key in status_keys:
         check_keys_set.add(key)
-    if not check_keys_set.issubset(VALID_STATUS_KEYS) or len(list_keys) != 2:
+    if not check_keys_set.issubset(VALID_STATUS_KEYS) or len(status_keys) != 1:
         raise Exception("Invalid command. Use ...")
+
+
+# ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++#
+
+################################ Валидация ключей TAGS ################################
+
+VALID_TAGS_KEYS = {"id", "add", "remove"}
+
+
+def validate_tags_keys(tags_keys: dict):
+    check_keys_set = set()
+    for key in tags_keys:
+        check_keys_set.add(key)
+    if not check_keys_set.issubset(VALID_TAGS_KEYS):
+        raise Exception("Invalid command. Use 'id', 'add', 'remove'")
+    if len(tags_keys) > 2:
+        raise Exception("Too many keys")
+    if not 'id' in check_keys_set:
+        raise Exception("Invalid command. Use id")
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++#
